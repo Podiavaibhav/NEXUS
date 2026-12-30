@@ -7,6 +7,8 @@ const nextConfig: NextConfig = {
   // so POST requests are not redirected (a redirect would drop the request body).
   skipTrailingSlashRedirect: true,
   devIndicators: false,
+  // A dev server opened on 127.0.0.1 must still load its client chunks (cookies are host-only).
+  allowedDevOrigins: ["127.0.0.1"],
   turbopack: {
     root: process.cwd(),
     rules: {

@@ -18,7 +18,6 @@ import {
   LogOut,
   Menu,
   Package,
-  PanelsTopLeft,
   Plus,
   ScrollText,
   Settings,
@@ -40,6 +39,7 @@ import {
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
 import { Sheet, SheetContent, SheetTitle } from "@/components/ui/sheet";
+import { NexusMark } from "@/components/shared/nexus-mark";
 import { Avatar, AvatarFallback } from "@/components/ui/avatar";
 import { api, errorMessage } from "@/lib/api";
 import { useAuth } from "@/lib/auth";
@@ -149,13 +149,13 @@ function SidebarNav({
                       className={cn(
                         "flex items-center gap-2.5 rounded-lg px-2.5 py-2 text-sm font-medium transition-colors",
                         active
-                          ? "bg-[var(--brand)] text-white"
-                          : "text-muted-foreground hover:bg-muted hover:text-foreground",
+                          ? "bg-[var(--ink)] text-white shadow-[0_10px_20px_-14px_rgba(14,15,26,0.8)]"
+                          : "text-muted-foreground hover:bg-[#f3ece4] hover:text-foreground",
                         collapsed && "justify-center px-0",
                       )}
                       aria-current={active ? "page" : undefined}
                     >
-                      <Icon className="size-4 shrink-0" />
+                      <Icon className={cn("size-4 shrink-0", active && "text-[#ffb37a]")} />
                       {!collapsed ? <span className="truncate">{item.label}</span> : null}
                     </Link>
                   </li>
@@ -277,8 +277,8 @@ function OrgSwitcher({ org }: { org: OrgSummary }) {
   return (
     <DropdownMenu>
       <DropdownMenuTrigger asChild>
-        <button className="flex min-w-0 items-center gap-2 rounded-lg border bg-card px-2.5 py-1.5 text-left text-sm shadow-sm transition-colors hover:bg-muted">
-          <span className="grid size-6 shrink-0 place-items-center rounded-md bg-[var(--brand)] text-[11px] font-semibold text-white">
+        <button className="flex min-w-0 items-center gap-2 rounded-full bg-white px-2 py-1.5 pr-3 text-left text-sm shadow-[0_0_0_1px_var(--line)] transition-colors hover:bg-[#fff7f0]">
+          <span className="grid size-6 shrink-0 place-items-center rounded-full bg-[var(--brand)] text-[11px] font-semibold text-white">
             {initials(org.name)}
           </span>
           <span className="hidden min-w-0 sm:block">
@@ -353,11 +353,11 @@ export function AppShell({ org, children }: { org: OrgSummary; children: React.R
   };
 
   return (
-    <div className="flex min-h-dvh bg-muted/40">
+    <div className="bento-canvas flex min-h-dvh">
       {/* Desktop sidebar */}
       <aside
         className={cn(
-          "sticky top-0 hidden h-dvh shrink-0 flex-col border-r bg-background transition-[width] duration-200 lg:flex",
+          "sticky top-0 hidden h-dvh shrink-0 flex-col border-r border-[var(--line)] bg-white/90 backdrop-blur transition-[width] duration-200 lg:flex",
           collapsed ? "w-[68px]" : "w-[248px]",
         )}
       >
@@ -368,11 +368,9 @@ export function AppShell({ org, children }: { org: OrgSummary; children: React.R
           )}
         >
           <Link href="/" className="flex items-center gap-2" aria-label="NEXUS Commerce home">
-            <span className="grid size-7 place-items-center rounded-md bg-foreground text-background">
-              <PanelsTopLeft className="size-4" />
-            </span>
+            <NexusMark className="size-7 rounded-[9px] p-[5px]" />
             {!collapsed ? (
-              <span className="text-sm font-semibold tracking-wide">NEXUS</span>
+              <span className="text-sm font-semibold tracking-[0.14em]">NEXUS</span>
             ) : null}
           </Link>
         </div>
@@ -398,11 +396,9 @@ export function AppShell({ org, children }: { org: OrgSummary; children: React.R
       <Sheet open={mobileOpen} onOpenChange={setMobileOpen}>
         <SheetContent side="left" className="w-[272px] p-0">
           <SheetTitle className="sr-only">Navigation</SheetTitle>
-          <div className="flex h-14 items-center gap-2 border-b px-4">
-            <span className="grid size-7 place-items-center rounded-md bg-foreground text-background">
-              <PanelsTopLeft className="size-4" />
-            </span>
-            <span className="text-sm font-semibold tracking-wide">NEXUS</span>
+          <div className="flex h-14 items-center gap-2 border-b border-[var(--line)] px-4">
+            <NexusMark className="size-7 rounded-[9px] p-[5px]" />
+            <span className="text-sm font-semibold tracking-[0.14em]">NEXUS</span>
           </div>
           <div className="flex h-[calc(100dvh-56px)] flex-col">
             <SidebarNav orgSlug={org.slug} collapsed={false} onNavigate={() => setMobileOpen(false)} />
@@ -411,7 +407,7 @@ export function AppShell({ org, children }: { org: OrgSummary; children: React.R
       </Sheet>
 
       <div className="flex min-w-0 flex-1 flex-col">
-        <header className="sticky top-0 z-30 flex h-14 items-center gap-2 border-b bg-background/95 px-4 backdrop-blur sm:px-6">
+        <header className="sticky top-0 z-30 flex h-14 items-center gap-2 border-b border-[var(--line)] bg-white/80 px-4 backdrop-blur-md sm:px-6">
           <Button
             variant="ghost"
             size="icon"

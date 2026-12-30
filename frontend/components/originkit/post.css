@@ -1,0 +1,1669 @@
+.lg {
+  --ink: #0e0f1a;
+  --muted: #6b6e7d;
+  --line: rgba(120, 60, 20, 0.09);
+  --indigo: #ea580c;
+  --mint: #1fbf8f;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 100%;
+  min-height: 100%;
+  padding: 40px clamp(24px, 4vw, 72px) 36px;
+  /* the page itself is the canvas: a cool tint with a faint dot grid, no panel */
+  background:
+    radial-gradient(circle at 1px 1px, rgba(150, 70, 20, 0.09) 1px, transparent 0) 0 0 / 22px 22px,
+    radial-gradient(80% 60% at 50% 0%, #fff4ea 0%, transparent 70%),
+    #f7efe7;
+  color: var(--ink);
+  font-family: var(--font-switzer), system-ui, sans-serif;
+}
+
+.lg-panel {
+  display: flex;
+  flex-direction: column;
+  gap: 34px;
+  width: min(1400px, 100%);
+  height: 100%;
+}
+
+/* ------------------------------------------------------------- head */
+
+.lg-head {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  text-align: center;
+}
+
+.lg-head h2 {
+  margin: 0;
+  white-space: nowrap;
+}
+
+.lg-head p {
+  margin: 0;
+}
+
+/* the sweep sets its own left alignment inline; centre it with the heading */
+.lg-head > :last-child,
+.lg-head > :last-child * {
+  justify-content: center !important;
+}
+
+.lg-head > :last-child {
+  align-self: center;
+}
+
+.lg-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 13px;
+  color: var(--muted);
+}
+
+.lg-eyebrow i {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--indigo);
+  box-shadow: 0 0 0 3px rgba(234, 88, 12, 0.2);
+}
+
+/* ------------------------------------------------------------- grid */
+
+/* A tall card on the left; to its right, two rows that swap their wide card side to side. */
+.lg-grid {
+  display: grid;
+  flex: 1;
+  grid-template-columns: 1.05fr 1fr 1fr 1fr;
+  grid-template-rows: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 16px;
+  min-height: 0;
+}
+
+.lg-tile {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  min-height: 0;
+  overflow: hidden;
+  border-radius: 24px;
+  background: #ffffff;
+  box-shadow: 0 0 0 1px var(--line), 0 16px 30px -26px rgba(14, 15, 26, 0.35);
+}
+
+.lg-a {
+  grid-column: 1;
+  grid-row: 1 / 3;
+}
+
+.lg-b {
+  grid-column: 2;
+  grid-row: 1;
+}
+
+.lg-c {
+  grid-column: 3 / 5;
+  grid-row: 1;
+}
+
+.lg-d {
+  grid-column: 2 / 4;
+  grid-row: 2;
+}
+
+.lg-e {
+  grid-column: 4;
+  grid-row: 2;
+  background: linear-gradient(165deg, #fff7f0, #ffeede);
+}
+
+/* shared type in the tiles */
+.lg-copy {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.lg-copy > b {
+  max-width: 24ch;
+  font-size: 15px;
+  font-weight: 500;
+  line-height: 1.4;
+  color: #3d4051;
+}
+
+.lg-big {
+  font-size: clamp(40px, 3.8vw, 64px);
+  font-weight: 500;
+  line-height: 1;
+  letter-spacing: -0.05em;
+  font-variant-numeric: tabular-nums;
+}
+
+.lg-indigo {
+  color: var(--indigo);
+}
+
+.lg-kicker {
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--indigo);
+}
+
+.lg-title {
+  max-width: 22ch !important;
+  font-size: 21px !important;
+  font-weight: 500 !important;
+  line-height: 1.25 !important;
+  letter-spacing: -0.02em;
+  color: var(--ink) !important;
+}
+
+.lg-note {
+  font-size: 13px;
+  color: var(--muted);
+}
+
+/* ------------------------------------------------------- A: card */
+
+.lg-a-art {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+  margin: 10px 10px 0;
+  overflow: hidden;
+  clip-path: inset(0 round 18px);
+  border-radius: 18px;
+  isolation: isolate;
+}
+
+.lg-a-art > div:first-child {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+}
+
+.lg-a-art > div:first-child > * {
+  width: 100%;
+  height: 100%;
+}
+
+/* A payment card in frosted glass, floating over the flow. */
+.lg-card {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  display: grid;
+  grid-template-rows: auto auto 1fr auto;
+  gap: 10px;
+  width: 74%;
+  aspect-ratio: 1.586;
+  margin: -26% 0 0 -37%;
+  padding: 16px 18px;
+  border-radius: 16px;
+  background: linear-gradient(140deg, rgba(255, 255, 255, 0.55), rgba(255, 255, 255, 0.18));
+  -webkit-backdrop-filter: blur(14px) saturate(1.3);
+  backdrop-filter: blur(14px) saturate(1.3);
+  box-shadow:
+    inset 0 0 0 1px rgba(255, 255, 255, 0.7),
+    0 30px 50px -24px rgba(40, 30, 140, 0.55);
+  color: #1b1d33;
+}
+
+.lg-card-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 14px;
+}
+
+.lg-card-top i {
+  width: 26px;
+  height: 16px;
+  border-radius: 8px;
+  background: radial-gradient(circle at 30% 50%, rgba(234, 88, 12, 0.9) 0 7px, transparent 7.5px), radial-gradient(circle at 70% 50%, rgba(31, 191, 143, 0.9) 0 7px, transparent 7.5px);
+}
+
+.lg-card-chip {
+  width: 34px;
+  height: 25px;
+  border-radius: 6px;
+  background: linear-gradient(135deg, #f3e7c2, #c9b27a);
+  box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.12);
+}
+
+.lg-card-num {
+  align-self: end;
+  font-size: 17px;
+  letter-spacing: 0.08em;
+}
+
+.lg-card-foot {
+  display: flex;
+  justify-content: space-between;
+  font-size: 11px;
+  opacity: 0.75;
+}
+
+.lg-a .lg-copy {
+  padding: 18px 22px 22px;
+}
+
+.lg-faces {
+  display: flex;
+  align-items: center;
+  margin-top: 10px;
+  padding-top: 14px;
+  border-top: 1px solid var(--line);
+}
+
+.lg-faces img {
+  width: 28px;
+  height: 28px;
+  margin-left: -8px;
+  border: 2px solid #ffffff;
+  border-radius: 50%;
+  object-fit: cover;
+}
+
+.lg-faces img:first-child {
+  margin-left: 0;
+}
+
+.lg-faces em {
+  margin-left: 10px;
+  font-size: 13px;
+  font-style: normal;
+  color: var(--muted);
+}
+
+/* ------------------------------------------------------ D: spend */
+
+.lg-d-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+}
+
+.lg-seg {
+  position: relative;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  padding: 3px;
+  border-radius: 999px;
+  background: #f0f0f5;
+}
+
+.lg-seg-hl {
+  position: absolute;
+  top: 3px;
+  bottom: 3px;
+  left: 3px;
+  width: calc(50% - 3px);
+  border-radius: 999px;
+  background: var(--ink);
+}
+
+.lg-seg button {
+  position: relative;
+  width: 44px;
+  padding: 5px 0;
+  border: 0;
+  background: none;
+  font: inherit;
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--muted);
+  cursor: pointer;
+  transition: color 0.25s;
+}
+
+.lg-seg button[data-on] {
+  color: #ffffff;
+}
+
+/* ------------------------------------------- tall frames and phones */
+
+@media (max-aspect-ratio: 1/1) {
+  .lg-head h2 {
+    white-space: normal;
+  }
+  .lg-grid {
+    grid-template-columns: 1fr 1fr;
+    grid-template-rows: minmax(0, 1.4fr) minmax(0, 1fr) minmax(0, 1fr);
+  }
+  .lg-a {
+    grid-column: 1;
+    grid-row: 1;
+  }
+  .lg-b {
+    grid-column: 2;
+    grid-row: 1;
+  }
+  .lg-c {
+    grid-column: 1 / 3;
+    grid-row: 2;
+  }
+  .lg-d {
+    grid-column: 1;
+    grid-row: 3;
+  }
+  .lg-e {
+    grid-column: 2;
+    grid-row: 3;
+  }
+}
+
+@media (max-width: 860px) {
+  .lg {
+    height: auto;
+    padding: 12px;
+  }
+  .lg-panel {
+    height: auto;
+    padding: 28px 16px;
+  }
+  .lg-grid {
+    grid-template-columns: 1fr;
+    grid-template-rows: none;
+  }
+  .lg-a,
+  .lg-b,
+  .lg-c,
+  .lg-d,
+  .lg-e {
+    grid-column: 1;
+    grid-row: auto;
+    min-height: 260px;
+  }
+  .lg-a {
+    min-height: 420px;
+  }
+  .lg-pay {
+    grid-template-columns: 1fr;
+  }
+  .lg-pay-head {
+    flex-direction: column;
+  }
+}
+
+
+/* ------------------------------------------------- A: connect card */
+
+.lg-connect {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+}
+
+.lg-strip-art {
+  position: relative;
+  flex-shrink: 0;
+  height: 30%;
+  min-height: 96px;
+  margin: 7px 7px 0;
+  overflow: hidden;
+  border-radius: 18px;
+  isolation: isolate;
+  background: #ffe6d3;
+}
+
+.lg-strip-art > div:first-child {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+}
+
+.lg-strip-art > div:first-child > * {
+  width: 100%;
+  height: 100%;
+}
+
+.lg-link {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+}
+
+.lg-app {
+  display: grid;
+  place-items: center;
+  width: 56px;
+  height: 56px;
+  border-radius: 16px;
+  background: rgba(255, 255, 255, 0.72);
+  -webkit-backdrop-filter: blur(12px) saturate(1.4);
+  backdrop-filter: blur(12px) saturate(1.4);
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.9), 0 10px 24px -12px rgba(60, 60, 160, 0.35);
+}
+
+.lg-app svg {
+  width: 26px;
+  height: 26px;
+  fill: var(--indigo);
+}
+
+.lg-bank {
+  font-size: 24px;
+  font-weight: 600;
+  color: var(--indigo);
+}
+
+.lg-dots {
+  display: flex;
+  gap: 6px;
+}
+
+.lg-dots i {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--indigo);
+  box-shadow: 0 0 0 2px rgba(255, 255, 255, 0.7);
+}
+
+.lg-dots i[data-done] {
+  background: #2fe0a8;
+}
+
+.lg-connect-body {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 16px;
+  min-height: 0;
+  padding: 20px 20px 20px;
+}
+
+.lg-connect-head {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  text-align: center;
+}
+
+.lg-connect-head b {
+  font-size: 21px;
+  font-weight: 500;
+  letter-spacing: -0.02em;
+}
+
+.lg-connect-head span {
+  font-size: 13px;
+  color: var(--muted);
+}
+
+.lg-about {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 10px;
+  min-height: 0;
+  padding: 14px 16px;
+  border-radius: 16px;
+  box-shadow: inset 0 0 0 1px var(--line);
+}
+
+.lg-about-top {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+}
+
+.lg-about-top span {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.lg-about-top b {
+  font-size: 14px;
+  font-weight: 500;
+}
+
+.lg-about-top em,
+.lg-about-h {
+  font-size: 12px;
+  font-style: normal;
+  color: var(--muted);
+}
+
+.lg-about-top i {
+  padding: 3px 8px;
+  border-radius: 6px;
+  box-shadow: inset 0 0 0 1px var(--line);
+  font-size: 11px;
+  font-style: normal;
+  color: #3d4051;
+}
+
+.lg-about-h {
+  margin-top: auto;
+}
+
+.lg-perms {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.lg-perms li {
+  padding: 4px 9px;
+  border-radius: 6px;
+  background: #f1f1f6;
+  font-size: 12px;
+  color: #3d4051;
+}
+
+.lg-connect-btn {
+  display: grid;
+  place-items: center;
+  height: 44px;
+  border: 0;
+  border-radius: 999px;
+  background: var(--ink);
+  font: inherit;
+  font-size: 14px;
+  font-weight: 500;
+  color: #ffffff;
+  cursor: pointer;
+  overflow: hidden;
+  transition: background-color 0.2s;
+}
+
+.lg-connect-btn[data-state="done"] {
+  background: var(--mint);
+}
+
+.lg-about-p {
+  margin: 0;
+  font-size: 13px;
+  line-height: 1.5;
+  color: var(--muted);
+}
+
+/* ---------------------------------------------- E: the assistant */
+
+.lg-e {
+  background: #ffffff !important;
+}
+
+.lg-e-in {
+  position: relative;
+  height: 100%;
+}
+
+.lg-e-glow {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+}
+
+/* the glow is brightest round the eyes and fades to white at the top, like a lamp under the card */
+.lg-e-glow > div:first-child {
+  position: absolute;
+  inset: 0;
+  -webkit-mask-image: radial-gradient(70% 62% at 50% 72%, #000 35%, transparent 100%);
+  mask-image: radial-gradient(70% 62% at 50% 72%, #000 35%, transparent 100%);
+}
+
+.lg-e-glow > div:first-child > * {
+  width: 100%;
+  height: 100%;
+}
+
+/* the white panel sits over the top of the glow, like a card on a lamp */
+.lg-e-panel {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 16px 18px 16px;
+  border-radius: 24px;
+  background: #ffffff;
+  box-shadow: 0 10px 24px -16px rgba(14, 15, 26, 0.3);
+}
+
+.lg-crumb {
+  font-size: 12px;
+  color: #a2a5b4;
+}
+
+.lg-e-panel b {
+  margin-top: 14px;
+  font-size: 22px;
+  font-weight: 500;
+  letter-spacing: -0.03em;
+}
+
+.lg-e-meta {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-size: 13px;
+  color: #3d4051;
+}
+
+.lg-e-meta span {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.lg-e-meta i {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--mint);
+}
+
+.lg-e-meta a {
+  margin-left: auto;
+  color: #a2a5b4;
+  text-decoration: none;
+}
+
+.lg-eyes {
+  position: absolute;
+  left: 50%;
+  top: 68%;
+  display: flex;
+  gap: 12px;
+  margin: -22px 0 0 -30px;
+}
+
+.lg-eyes i {
+  display: block;
+  width: 24px;
+  height: 40px;
+  border-radius: 12px;
+  background: #ffffff;
+  box-shadow: 0 6px 18px -6px rgba(40, 30, 140, 0.4);
+  transform: rotate(-12deg);
+}
+
+/* a deeper core right behind the eyes, so the white reads */
+.lg-e-glow::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: 70%;
+  width: 70%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(234, 88, 12, 0.9) 0%, rgba(255, 160, 92, 0.55) 45%, transparent 72%);
+  filter: blur(8px);
+  transform: translate(-50%, -50%);
+}
+
+.lg-eyes {
+  z-index: 1;
+}
+
+/* ------------------------------------------------ B: status board */
+
+.lg-status-board {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  height: 100%;
+  padding: 18px 20px 20px;
+}
+
+.lg-sb-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 12px;
+}
+
+.lg-sb-ok {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: #e7f9f1;
+  font-weight: 500;
+  color: #12895f;
+}
+
+.lg-sb-ok i {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--mint);
+}
+
+.lg-sb-range {
+  color: var(--muted);
+}
+
+.lg-sb-fig {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+}
+
+.lg-sb-fig b {
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--muted);
+}
+
+.lg-sb-rows {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  justify-content: flex-end;
+  gap: 10px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.lg-sb-rows li:first-child {
+  border-top: 0;
+}
+
+.lg-sb-rows li {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  grid-template-areas: "name ms" "days days";
+  gap: 6px 10px;
+  padding-top: 10px;
+  border-top: 1px solid var(--line);
+}
+
+.lg-sb-name {
+  grid-area: name;
+  font-size: 12px;
+  color: #3d4051;
+}
+
+.lg-sb-ms {
+  grid-area: ms;
+  font-size: 12px;
+  font-variant-numeric: tabular-nums;
+  color: var(--muted);
+  text-align: right;
+}
+
+.lg-sb-days {
+  display: flex;
+  grid-area: days;
+  gap: 2px;
+  height: 12px;
+}
+
+.lg-sb-days i {
+  flex: 1;
+  border-radius: 2px;
+  background: #32d49c;
+  transform-origin: bottom center;
+}
+
+.lg-sb-days i[data-warn] {
+  background: #ffb347;
+}
+
+/* -------------------------------------------------- C: payment sheet */
+
+.lg-pay {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  height: 100%;
+  padding: 10px 10px 18px;
+}
+
+/* the stage: a warm panel with the hub among the countries, and the two live checks below it */
+.lg-stage {
+  position: relative;
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 0;
+  padding: 14px 18px;
+  border-radius: 18px;
+  background:
+    radial-gradient(60% 70% at 50% 30%, #fff7f0 0%, rgba(255, 247, 240, 0) 70%),
+    linear-gradient(180deg, #ffeee2, #fff6ef);
+  box-shadow: inset 0 0 0 1px rgba(234, 88, 12, 0.08);
+}
+
+.lg-lanes {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.lg-lanes li {
+  will-change: transform;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: #ffffff;
+  box-shadow: 0 0 0 1px rgba(14, 15, 26, 0.05), 0 8px 18px -10px rgba(120, 50, 10, 0.35);
+  font-size: 20px;
+  transition: box-shadow 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.lg-lanes li[data-on] {
+  box-shadow: 0 0 0 2px var(--indigo), 0 10px 22px -8px rgba(234, 88, 12, 0.5);
+}
+
+.lg-lanes .lg-hub {
+  position: relative;
+  width: 76px;
+  height: 76px;
+  background: transparent;
+  box-shadow: none;
+}
+
+.lg-hub-ring {
+  position: absolute;
+  inset: 0;
+  border: 1.5px dashed rgba(234, 88, 12, 0.45);
+  border-radius: 50%;
+}
+
+.lg-hub-core {
+  display: grid;
+  place-items: center;
+  width: 58px;
+  height: 58px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 30%, #ff9a4d, #ea580c 70%);
+  box-shadow: 0 0 0 5px rgba(255, 255, 255, 0.8), 0 12px 26px -10px rgba(234, 88, 12, 0.7);
+}
+
+.lg-hub-core svg {
+  width: 24px;
+  height: 24px;
+  fill: #ffffff;
+}
+
+.lg-stem {
+  width: 62%;
+  height: 22px;
+  margin-top: 2px;
+  overflow: visible;
+}
+
+.lg-stem path {
+  fill: none;
+  stroke: rgba(234, 88, 12, 0.45);
+  stroke-width: 1.5;
+  stroke-dasharray: 4 4;
+  vector-effect: non-scaling-stroke;
+}
+
+.lg-agents {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+  width: 100%;
+  max-width: 560px;
+}
+
+.lg-agent {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  padding: 10px 12px;
+  border-radius: 12px;
+  background: #ffffff;
+  box-shadow: 0 0 0 1px rgba(14, 15, 26, 0.05), 0 10px 22px -16px rgba(120, 50, 10, 0.4);
+}
+
+.lg-agent-h {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12px;
+  color: var(--muted);
+}
+
+.lg-agent-h i {
+  font-size: 13px;
+  font-style: normal;
+  color: var(--indigo);
+}
+
+/* old and new lines share one cell, so they crossfade with no blank gap and no height jump */
+.lg-xfade {
+  display: grid;
+  min-height: calc(2 * 1.4em * 12.5 / 12.5);
+}
+
+.lg-xfade > * {
+  grid-area: 1 / 1;
+}
+
+.lg-agent p {
+  min-height: 2.8em;
+  margin: 0;
+  font-size: 12.5px;
+  line-height: 1.4;
+  color: var(--ink);
+}
+
+.lg-agent p::before {
+  content: "– ";
+  color: var(--muted);
+}
+
+.lg-agent code {
+  white-space: nowrap;
+  font-family: inherit;
+  font-weight: 500;
+  color: var(--indigo);
+}
+
+.lg-agent[data-done] code {
+  color: #12895f;
+}
+
+.lg-pay-foot {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 0 8px;
+}
+
+.lg-pay-foot > div:first-child {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.lg-pay-foot > div:first-child b {
+  font-size: 19px;
+  font-weight: 500;
+  letter-spacing: -0.02em;
+}
+
+.lg-pay-foot > div:first-child span,
+.lg-pay-sum span {
+  font-size: 13px;
+  color: var(--muted);
+}
+
+.lg-pay-sum {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 2px;
+}
+
+.lg-pay-sum b {
+  font-size: 19px;
+  font-weight: 500;
+  letter-spacing: -0.02em;
+  font-variant-numeric: tabular-nums;
+}
+
+.lg-sheet {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 10px;
+  min-height: 0;
+  padding: 14px;
+  border-radius: 18px;
+  background: #f5f5fa;
+  box-shadow: inset 0 0 0 1px var(--line);
+}
+
+.lg-sheet-in {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.lg-party {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 12px;
+  border-radius: 14px;
+  background: #ffffff;
+  box-shadow: 0 0 0 1px var(--line);
+}
+
+.lg-party i {
+  display: grid;
+  flex-shrink: 0;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  border-radius: 11px;
+  background: linear-gradient(140deg, #e04e0b, #ffa05c);
+  font-size: 15px;
+  font-style: normal;
+  font-weight: 600;
+  color: #ffffff;
+}
+
+.lg-party i.lg-party-me {
+  background: var(--ink);
+}
+
+.lg-party span {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.lg-party b {
+  font-size: 13px;
+  font-weight: 500;
+}
+
+.lg-party em {
+  overflow: hidden;
+  font-size: 11px;
+  font-style: normal;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  color: var(--muted);
+}
+
+.lg-party strong {
+  font-size: 18px;
+  font-weight: 500;
+  letter-spacing: -0.02em;
+  font-variant-numeric: tabular-nums;
+}
+
+.lg-steps {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 6px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.lg-steps li {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  font-size: 11px;
+  color: #a2a5b4;
+  transition: color 0.3s;
+}
+
+.lg-steps li[data-on] {
+  color: var(--ink);
+}
+
+.lg-steps li[data-done] {
+  color: #12895f;
+  font-weight: 500;
+}
+
+.lg-steps li > span {
+  height: 4px;
+  overflow: hidden;
+  border-radius: 4px;
+  background: #e4e4ec;
+}
+
+.lg-steps li > span i {
+  display: block;
+  height: 100%;
+  border-radius: 4px;
+  background: var(--indigo);
+  transform-origin: left center;
+}
+
+.lg-steps li[data-done] > span i {
+  background: var(--mint);
+}
+
+/* ----------------------------------------------------- D: spend */
+
+.lg-spend {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  height: 100%;
+  padding: 22px;
+}
+
+.lg-delta {
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: #fff1f4;
+  font-size: 12px;
+  font-weight: 500;
+  color: #d43a6a;
+}
+
+.lg-delta[data-up] {
+  background: #fff0e4;
+  color: #c2410c;
+}
+
+/* categories left, payees right, the orb between them, joined by the active pair's wires */
+.lg-flow {
+  position: relative;
+  display: grid;
+  flex: 1;
+  grid-template-columns: minmax(0, 1fr) minmax(96px, 0.7fr) minmax(0, 1fr);
+  align-items: center;
+  gap: 36px;
+  min-height: 0;
+  margin: 0 -10px -10px;
+  padding: 12px 14px;
+  border-radius: 18px;
+  background:
+    radial-gradient(40% 70% at 50% 50%, #fff8f2 0%, rgba(255, 248, 242, 0) 100%),
+    linear-gradient(180deg, #fff1e6, #fff7f1);
+  box-shadow: inset 0 0 0 1px rgba(234, 88, 12, 0.08);
+}
+
+.lg-wire-idle {
+  stroke: rgba(234, 88, 12, 0.22);
+  stroke-dasharray: 3 5;
+}
+
+.lg-wires {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  pointer-events: none;
+}
+
+.lg-wires path {
+  fill: none;
+  stroke-width: 1.6;
+  stroke-linecap: round;
+}
+
+.lg-flow-l,
+.lg-flow-r {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.lg-flow-l li,
+.lg-flow-r li {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  padding: 5px 10px 5px 5px;
+  border-radius: 12px;
+  cursor: pointer;
+  transition: background 0.3s, box-shadow 0.3s;
+}
+
+.lg-flow-l li[data-on],
+.lg-flow-r li[data-on] {
+  background: #ffffff;
+  box-shadow: 0 0 0 1px rgba(20, 20, 40, 0.06), 0 14px 30px -14px rgba(30, 30, 80, 0.28);
+}
+
+.lg-flow li > i {
+  display: grid;
+  flex-shrink: 0;
+  place-items: center;
+  width: 26px;
+  height: 26px;
+  border-radius: 8px;
+  font-size: 12px;
+  font-style: normal;
+  color: #ffffff;
+}
+
+.lg-flow-r li > i {
+  background: #f1f1f6;
+  font-weight: 600;
+  color: var(--ink, #14141c);
+}
+
+.lg-flow li span {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.lg-flow li b {
+  overflow: hidden;
+  min-width: 0;
+  font-size: 13px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-weight: 500;
+  letter-spacing: -0.01em;
+}
+
+.lg-flow li em {
+  margin-left: auto;
+  overflow: hidden;
+  font-size: 12px;
+  font-style: normal;
+  color: var(--muted);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+
+.lg-flow-r li strong {
+  margin-left: auto;
+  font-size: 13px;
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+}
+
+.lg-orb-wrap {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+}
+
+.lg-orb-ring {
+  position: absolute;
+  inset: 12%;
+  border: 1.5px dashed rgba(234, 88, 12, 0.35);
+  border-radius: 50%;
+  pointer-events: none;
+}
+
+.lg-orb-now {
+  font-size: 12px;
+  color: var(--muted);
+  white-space: nowrap;
+}
+
+.lg-orb-now b {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.lg-orb {
+  width: 100%;
+  max-width: 152px;
+  aspect-ratio: 1;
+  filter: drop-shadow(0 22px 26px rgba(40, 40, 90, 0.16));
+}
+
+.lg-orb {
+  position: relative;
+}
+
+.lg-orb > div {
+  width: 100%;
+  height: 100%;
+}
+
+.lg-orb-total {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.lg-d-side {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.lg-orb-total b {
+  font-size: 26px;
+  font-weight: 500;
+  letter-spacing: -0.03em;
+  font-variant-numeric: tabular-nums;
+}
+
+.lg-spend {
+  container-type: inline-size;
+}
+
+@container (max-width: 420px) {
+  .lg-flow {
+    grid-template-columns: minmax(0, 1fr) minmax(130px, 0.8fr);
+  }
+  .lg-flow-r {
+    display: none;
+  }
+}
+
+.lg-terms {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+  margin: 0;
+  padding: 12px 4px 0;
+  border-top: 1px dashed rgba(14, 15, 26, 0.12);
+}
+
+.lg-terms dt {
+  font-size: 11px;
+  color: #a2a5b4;
+}
+
+.lg-terms dd {
+  margin: 2px 0 0;
+  font-size: 13px;
+  font-weight: 500;
+}
+
+.lg-delta {
+  white-space: nowrap;
+}
+
+@container (max-width: 560px) {
+  .lg-orb-total .lg-delta {
+    display: none;
+  }
+}
+
+/* portrait: the connect card is shorter, so the permissions list gives way to the action */
+@media (max-aspect-ratio: 1/1) and (min-width: 861px) {
+  .lg-about-h,
+  .lg-perms {
+    display: none;
+  }
+}
+
+
+/* ----------------------------------------- B: status, as a folder over Silk Current */
+
+.lg-b {
+  background: #ffffff;
+}
+
+.lg-folder-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  padding: 7px;
+  isolation: isolate;
+}
+
+.lg-folder-art {
+  position: absolute;
+  inset: 7px 7px 40% 7px;
+  z-index: -1;
+  overflow: hidden;
+  border-radius: 18px;
+}
+
+.lg-folder-art > div {
+  position: absolute;
+  inset: 0;
+}
+
+.lg-folder-art > div > * {
+  width: 100%;
+  height: 100%;
+}
+
+.lg-folder-label {
+  align-self: flex-end;
+  padding: 12px 14px 0 0;
+  font-size: 15px;
+  font-weight: 500;
+  line-height: 1.15;
+  letter-spacing: -0.01em;
+  text-align: right;
+  color: #5a2108;
+}
+
+/* the folder: a dark sheet with a tab on its top left, the tab's right side sloping down */
+.lg-folder {
+  --fold: #ffffff;
+  position: relative;
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 12px;
+  margin-top: 82px;
+  padding: 2px 16px 14px;
+  border-radius: 0 16px 16px 16px;
+  background: var(--fold);
+  color: var(--ink);
+}
+
+/* the tab: a flat top on the left that eases down into the sheet along one smooth S-curve */
+.lg-folder::before,
+.lg-folder::after {
+  content: "";
+  position: absolute;
+  bottom: calc(100% - 1px);
+  height: 27px;
+}
+
+.lg-folder::before {
+  left: 0;
+  width: 50%;
+  border-radius: 16px 0 0 0;
+  background: var(--fold);
+}
+
+.lg-folder::after {
+  left: calc(50% - 1px);
+  width: 72px;
+  background: url("data:image/svg+xml,%3Csvg%20xmlns=%27http://www.w3.org/2000/svg%27%20viewBox=%270%200%2072%2027%27%20preserveAspectRatio=%27none%27%3E%3Cpath%20fill=%27%23ffffff%27%20d=%27M0%200%20C%2026%200%2030%2027%2058%2027%20L72%2027%20L72%2027.5%20L0%2027.5%20Z%27/%3E%3C/svg%3E") no-repeat 0 0 / 100% 100%;
+}
+
+.lg-folder-head {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  margin-top: -16px;
+}
+
+.lg-folder-head b {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 15px;
+  font-weight: 500;
+}
+
+.lg-folder-head b i {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #2fe0a8;
+}
+
+.lg-folder-head span {
+  font-size: 13px;
+  color: var(--muted);
+}
+
+.lg-folder-rows {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  margin: auto 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.lg-folder-rows li {
+  display: grid;
+  grid-template-columns: 74px 1fr 42px;
+  align-items: center;
+  gap: 8px;
+  font-size: 11px;
+  color: var(--muted);
+}
+
+.lg-folder-rows em {
+  font-style: normal;
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+.lg-folder-days {
+  display: flex;
+  gap: 2px;
+  height: 10px;
+}
+
+.lg-folder-days i {
+  flex: 1;
+  border-radius: 2px;
+  background: #ff8a3d;
+  transform-origin: bottom;
+}
+
+.lg-folder-days i[data-warn] {
+  background: #2b2d38;
+}
+
+.lg-folder-foot {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+}
+
+.lg-folder-big {
+  font-size: 34px;
+  font-weight: 500;
+  letter-spacing: -0.04em;
+  font-variant-numeric: tabular-nums;
+}
+
+.lg-folder-big small {
+  margin-left: 6px;
+  font-size: 13px;
+  letter-spacing: 0;
+  color: var(--muted);
+}
+
+.lg-folder-foot b {
+  font-size: 13px;
+  font-weight: 500;
+}
+
+/* taller cards: more silk above, the folder keeps its content height */
+@media (max-aspect-ratio: 1/1) {
+  .lg-folder {
+    flex: none;
+    height: 62%;
+    margin-top: auto;
+  }
+  .lg-folder-art {
+    bottom: 50%;
+  }
+}
+
+/* the route the money takes: the dot travels as the steps complete */
+.lg-route {
+  display: flex;
+  flex: 1;
+  align-items: center;
+  gap: 12px;
+  padding: 0 4px;
+}
+
+.lg-route-end {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  font-size: 11px;
+  color: var(--muted);
+}
+
+.lg-route-end i {
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  background: #ffffff;
+  box-shadow: 0 0 0 1px var(--line), 0 6px 14px -8px rgba(30, 30, 80, 0.3);
+  font-size: 17px;
+  font-style: normal;
+}
+
+.lg-route-line {
+  position: relative;
+  flex: 1;
+  height: 2px;
+  margin-bottom: 18px;
+  border-radius: 2px;
+  background: repeating-linear-gradient(90deg, #d5d6e2 0 6px, transparent 6px 11px);
+}
+
+.lg-route-fill {
+  position: absolute;
+  inset: 0;
+  border-radius: 2px;
+  background: var(--indigo);
+  transform-origin: left center;
+}
+
+.lg-route-dot {
+  position: absolute;
+  top: 50%;
+  width: 12px;
+  height: 12px;
+  margin: -6px 0 0 -6px;
+  border-radius: 50%;
+  background: var(--indigo);
+  box-shadow: 0 0 0 5px rgba(234, 88, 12, 0.16);
+}
+
+.lg-route-dot[data-done] {
+  background: var(--mint);
+  box-shadow: 0 0 0 5px rgba(22, 201, 138, 0.18);
+}
+
+.lg-route-line em {
+  position: absolute;
+  top: 12px;
+  left: 50%;
+  font-size: 10.5px;
+  font-style: normal;
+  color: #a2a5b4;
+  white-space: nowrap;
+  transform: translateX(-50%);
+}

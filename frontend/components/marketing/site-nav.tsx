@@ -2,8 +2,10 @@
 
 import { useState } from "react";
 import Link from "next/link";
-import { Menu, PanelsTopLeft, X } from "lucide-react";
+import { ArrowRight, Menu, X } from "lucide-react";
+import { NexusMark } from "@/components/shared/nexus-mark";
 import { Button } from "@/components/ui/button";
+import { NavTabs } from "@/components/marketing/nav-tabs";
 
 const LINKS = [
   { href: "#platform", label: "Platform" },
@@ -14,37 +16,38 @@ const LINKS = [
 
 export function SiteNav() {
   const [open, setOpen] = useState(false);
+  const [active, setActive] = useState(0);
 
   return (
-    <header className="sticky top-0 z-50 border-b bg-background/85 backdrop-blur-md">
-      <div className="mx-auto flex h-16 max-w-6xl items-center justify-between gap-4 px-4 sm:px-6">
-        <Link href="/" className="flex items-center gap-2" aria-label="NEXUS Commerce home">
-          <span className="grid size-8 place-items-center rounded-lg bg-foreground text-background">
-            <PanelsTopLeft className="size-4" />
-          </span>
-          <span className="text-sm font-semibold tracking-[0.18em]">NEXUS</span>
+    <header className="sticky top-0 z-50 border-b border-[var(--line)] bg-[#f8f1e9]/85 backdrop-blur-md">
+      <div className="mx-auto flex h-16 w-full items-center justify-between gap-4 px-5 sm:px-8 md:grid md:grid-cols-[1fr_auto_1fr] lg:px-10">
+        <Link href="/" className="flex items-center gap-2.5 justify-self-start" aria-label="NEXUS Commerce home">
+          <NexusMark className="size-8" />
+          <span className="text-[15px] font-semibold tracking-[0.14em] text-foreground">NEXUS</span>
         </Link>
 
-        <nav className="hidden items-center gap-6 md:flex" aria-label="Landing navigation">
-          {LINKS.map((link) => (
-            <a key={link.href} href={link.href} className="text-sm text-muted-foreground transition-colors hover:text-foreground">
-              {link.label}
-            </a>
-          ))}
+        <nav className="hidden justify-center md:flex" aria-label="Landing navigation">
+          <NavTabs items={LINKS} active={active} onSelect={setActive} />
         </nav>
 
-        <div className="hidden items-center gap-2 md:flex">
-          <Button variant="ghost" size="sm" asChild>
+        <div className="hidden items-center gap-2 justify-self-end md:flex">
+          <Button variant="ghost" size="sm" asChild className="h-9 rounded-full px-4 text-[13px]">
             <Link href="/login">Sign in</Link>
           </Button>
-          <Button size="sm" asChild className="bg-[var(--brand)] text-white hover:bg-[var(--brand)]/90">
-            <Link href="/register">Get started</Link>
+          <Button
+            size="sm"
+            asChild
+            className="h-9 rounded-full bg-[var(--ink)] px-4 text-[13px] text-white hover:bg-[var(--ink)]/85"
+          >
+            <Link href="/register">
+              Get started <ArrowRight className="size-3.5" />
+            </Link>
           </Button>
         </div>
 
         <button
           type="button"
-          className="grid size-9 place-items-center rounded-lg border md:hidden"
+          className="grid size-9 place-items-center rounded-full bg-white/80 shadow-[0_0_0_1px_var(--line)] md:hidden"
           onClick={() => setOpen((value) => !value)}
           aria-label={open ? "Close menu" : "Open menu"}
           aria-expanded={open}
@@ -54,24 +57,27 @@ export function SiteNav() {
       </div>
 
       {open ? (
-        <div className="border-t bg-background px-4 py-4 md:hidden">
+        <div className="border-t border-[var(--line)] bg-[#f8f1e9] px-4 py-4 md:hidden">
           <nav className="flex flex-col gap-1" aria-label="Mobile landing navigation">
-            {LINKS.map((link) => (
+            {LINKS.map((link, index) => (
               <a
                 key={link.href}
                 href={link.href}
-                onClick={() => setOpen(false)}
-                className="rounded-lg px-3 py-2 text-sm font-medium hover:bg-muted"
+                onClick={() => {
+                  setActive(index);
+                  setOpen(false);
+                }}
+                className="rounded-xl px-3 py-2 text-sm font-medium hover:bg-white"
               >
                 {link.label}
               </a>
             ))}
           </nav>
           <div className="mt-3 grid grid-cols-2 gap-2">
-            <Button variant="outline" asChild>
+            <Button variant="outline" asChild className="rounded-full">
               <Link href="/login">Sign in</Link>
             </Button>
-            <Button asChild className="bg-[var(--brand)] text-white hover:bg-[var(--brand)]/90">
+            <Button asChild className="rounded-full bg-[var(--brand)] text-white hover:bg-[#d94e08]">
               <Link href="/register">Get started</Link>
             </Button>
           </div>

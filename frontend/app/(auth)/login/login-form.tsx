@@ -7,12 +7,10 @@ import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { z } from "zod";
 import { toast } from "sonner";
-import { AuthLayout } from "@/components/auth/auth-layout";
-import { Field } from "@/components/shared/form-field";
-import { Button } from "@/components/ui/button";
-import { Input } from "@/components/ui/input";
+import { LoginVisual } from "@/components/auth/login-visual";
 import { errorMessage, fieldErrors } from "@/lib/api";
 import { useAuth } from "@/lib/auth";
+import { cn } from "@/lib/utils";
 
 const schema = z.object({
   email: z.email("Enter a valid email address."),
@@ -21,7 +19,7 @@ const schema = z.object({
 
 type FormValues = z.infer<typeof schema>;
 
-export function LoginForm() {
+export function LoginForm({ fontClassName }: { fontClassName?: string }) {
   const { login } = useAuth();
   const router = useRouter();
   const searchParams = useSearchParams();
@@ -31,6 +29,8 @@ export function LoginForm() {
     resolver: zodResolver(schema),
     defaultValues: { email: "", password: "" },
   });
+  const emailError = form.formState.errors.email?.message ?? serverErrors.email?.[0];
+  const passwordError = form.formState.errors.password?.message ?? serverErrors.password?.[0];
 
   const onSubmit = form.handleSubmit(async (values) => {
     setServerErrors({});
@@ -51,33 +51,94 @@ export function LoginForm() {
   });
 
   return (
-    <AuthLayout
-      title="Sign in to NEXUS"
-      description="Use your work email to open your commerce workspace."
-      footer={
-        <>
-          New to NEXUS?{" "}
-          <Link href="/register" className="font-medium text-[var(--brand)] hover:underline">
-            Create an account
-          </Link>
-        </>
-      }
-    >
-      <form onSubmit={onSubmit} className="space-y-4" noValidate>
-        <Field label="Email" htmlFor="email" error={form.formState.errors.email?.message ?? serverErrors.email?.[0]}>
-          <Input id="email" type="email" autoComplete="email" placeholder="you@company.com" {...form.register("email")} />
-        </Field>
-        <Field label="Password" htmlFor="password" error={form.formState.errors.password?.message ?? serverErrors.password?.[0]}>
-          <Input id="password" type="password" autoComplete="current-password" {...form.register("password")} />
-        </Field>
-        <Button type="submit" className="w-full bg-[var(--brand)] text-white hover:bg-[var(--brand)]/90" disabled={form.formState.isSubmitting}>
-          {form.formState.isSubmitting ? "Signing in…" : "Sign in"}
-        </Button>
-      </form>
-      <p className="mt-5 rounded-lg bg-muted/60 px-3 py-2 text-xs text-muted-foreground">
-        Demo data: <span className="font-medium">owner@nexus.demo</span> /{" "}
-        <span className="font-medium">NexusDemo123!</span> (after running <code>seed_demo</code>).
-      </p>
-    </AuthLayout>
+    <div className={cn("nuvo-login", fontClassName)}>
+      <div className="page">
+        <LoginVisual />
+
+        <main className="side">
+          <header className="topbar">
+            <Link className="icon-btn menu" href="/" aria-label="Back to NEXUS home">
+              <svg viewBox="0 0 11 10" fill="none" stroke="#333331" strokeWidth="1.35" strokeLinecap="butt">
+                <path d="M10.5 5H.5M4.3 1.2 0.5 5l3.8 3.8" />
+              </svg>
+            </Link>
+            <Link className="logo" href="/" aria-label="NEXUS home">
+              NEXUS
+            </Link>
+            <Link className="icon-btn account" href="/register" aria-label="Create an account">
+              <svg viewBox="0 0 10 12" fill="none" stroke="#A5A5A5" strokeWidth="1.1">
+                <circle cx="5" cy="3.4" r="2.4" />
+                <path d="M1.2 11.2c0-2.3 1.7-3.4 3.8-3.4s3.8 1.1 3.8 3.4z" />
+              </svg>
+            </Link>
+          </header>
+
+          <section className="hero">
+            <h1>
+              <span className="l1">Welcome back</span>{" "}
+              <span className="l2">to your commerce</span> <em>workspace.</em>
+            </h1>
+            <p>Sign in with your work email to open your stock, orders, payments and reports.</p>
+
+            <form onSubmit={onSubmit} className="login-form" noValidate>
+              <div className="form-field">
+                <label htmlFor="email">Email</label>
+                <input
+                  id="email"
+                  type="email"
+                  autoComplete="email"
+                  placeholder="you@company.com"
+                  className="form-input"
+                  aria-invalid={emailError ? true : undefined}
+                  {...form.register("email")}
+                />
+                {emailError ? (
+                  <p className="form-error" role="alert">
+                    {emailError}
+                  </p>
+                ) : null}
+              </div>
+              <div className="form-field">
+                <label htmlFor="password">Password</label>
+                <input
+                  id="password"
+                  type="password"
+                  autoComplete="current-password"
+                  className="form-input"
+                  aria-invalid={passwordError ? true : undefined}
+                  {...form.register("password")}
+                />
+                {passwordError ? (
+                  <p className="form-error" role="alert">
+                    {passwordError}
+                  </p>
+                ) : null}
+              </div>
+              <button type="submit" className="cta" disabled={form.formState.isSubmitting}>
+                <span>{form.formState.isSubmitting ? "Signing in…" : "Sign in"}</span>
+                <span className="arrow" aria-hidden="true">
+                  <svg viewBox="0 0 9 8" fill="none" stroke="#D0D0D0" strokeWidth="1.1">
+                    <path d="M0 4h8M4.8 .8 8 4 4.8 7.2" />
+                  </svg>
+                </span>
+              </button>
+            </form>
+
+            <p className="switch-line">
+              New to NEXUS? <Link href="/register">Create an account</Link>
+            </p>
+            <p className="demo-line">
+              Demo: owner@nexus.demo / NexusDemo123!
+            </p>
+          </section>
+
+          <footer className="perks">
+            <span>Sandbox payments only</span>
+            <i aria-hidden="true">·</i>
+            <span>Tenant isolation on the server</span>
+          </footer>
+        </main>
+      </div>
+    </div>
   );
 }

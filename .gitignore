@@ -4,14 +4,14 @@
 .env
 .env.*
 !.env.example
-backend/.env
-!.env.example
+*.pem
 
 # ---------------------------------------------------------------------------
 # Python / Django
 # ---------------------------------------------------------------------------
 __pycache__/
 *.py[cod]
+*$py.class
 *.egg-info/
 .venv/
 venv/
@@ -24,42 +24,51 @@ htmlcov/
 *.sqlite3
 backend/media/
 backend/staticfiles/
+.celerybeat-schedule*
 
 # ---------------------------------------------------------------------------
 # Node / Next.js / pnpm
 # ---------------------------------------------------------------------------
 node_modules/
 .pnpm-store/
-frontend/.next/
-frontend/out/
-frontend/build/
-frontend/.turbo/
+.next/
+out/
+build/
+.turbo/
 frontend/next-env.d.ts
 frontend/*.tsbuildinfo
-frontend/.vercel/
-frontend/.originkit/
-frontend/coverage/
-frontend/test-results/
-frontend/playwright-report/
-frontend/blob-report/
+*.tsbuildinfo
+coverage/
+test-results/
+playwright-report/
+blob-report/
 npm-debug.log*
 yarn-debug.log*
 yarn-error.log*
 .pnpm-debug.log*
+*.log
 
 # ---------------------------------------------------------------------------
-# OS / editors / tooling
+# Deployment / local tooling
+# ---------------------------------------------------------------------------
+.vercel/
+frontend/.vercel/
+frontend/.originkit/
+
+# ---------------------------------------------------------------------------
+# Local-only tools, assets and scratch output (not part of the app)
+# ---------------------------------------------------------------------------
+.freebuff/
+.cloud-attachments/
+unslop-main/
+brag-output/
+brag-output-*/
+
+# ---------------------------------------------------------------------------
+# OS / editors
 # ---------------------------------------------------------------------------
 .DS_Store
 Thumbs.db
 .idea/
 .vscode/
 *.swp
-*.log
-
-# ---------------------------------------------------------------------------
-# Local-only tools and attachments (not part of the app)
-# ---------------------------------------------------------------------------
-.freebuff/
-.cloud-attachments/
-unslop-main/

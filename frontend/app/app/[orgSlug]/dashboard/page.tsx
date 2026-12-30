@@ -246,7 +246,7 @@ export default function DashboardPage() {
                 <Link href={`${base}/analytics`}>Analytics</Link>
               </Button>
             ) : null}
-            <Button asChild className="bg-[var(--brand)] text-white hover:bg-[var(--brand)]/90">
+            <Button asChild className="rounded-full bg-[var(--brand)] px-4 text-white shadow-[0_12px_26px_-14px_rgba(234,88,12,0.7)] hover:bg-[#d94e08]">
               <Link href={`${base}/orders/new`}>
                 <ShoppingCart className="size-4" /> Create order
               </Link>
@@ -256,7 +256,7 @@ export default function DashboardPage() {
       />
 
       {showChecklist ? (
-        <Card className="gap-0 py-0">
+        <Card className="bento-tile-soft gap-0 py-0">
           <div className="px-5 pb-4 pt-5">
             <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
               <h2 className="font-heading text-[15px] font-medium leading-5">Set up your workspace</h2>
@@ -593,7 +593,7 @@ export default function DashboardPage() {
               description="Create an order to reserve stock and start the payment flow."
               icon={ShoppingCart}
               action={
-                <Button asChild size="sm" className="bg-[var(--brand)] text-white hover:bg-[var(--brand)]/90">
+                <Button asChild size="sm" className="rounded-full bg-[var(--brand)] px-4 text-white hover:bg-[#d94e08]">
                   <Link href={`${base}/orders/new`}>Create order</Link>
                 </Button>
               }

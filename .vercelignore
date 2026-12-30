@@ -1,0 +1,18 @@
+# Only the Next.js app in frontend/ is deployed to Vercel.
+# Exclude local tooling, generated assets and large scratch directories.
+.git/
+backend/
+frontend/node_modules/
+frontend/.next/
+frontend/.vercel/
+frontend/.originkit/
+frontend/test-results/
+frontend/playwright-report/
+frontend/blob-report/
+brag-output/
+brag-output-*/
+unslop-main/
+.cloud-attachments/
+.freebuff/
+.env
+.env.*

@@ -1,0 +1,911 @@
+/* Login page: split layout from the Nuvo template, adapted to NEXUS. */
+
+.nuvo-login {
+  --u: min(calc(100vw / 855), calc(100vh / 611));
+  --vh: 100vh;
+  --lime: #fe8a70;
+  --ink-soft: #696c64;
+  --muted: #8b8e85;
+  --card-dark: #2c3426;
+  --chip: #eff2e9;
+  --cta: #fa7f62;
+  --neg: #e5714d;
+  --visual-w: calc(100vw * 396.1 / 855);
+
+  position: relative;
+  color: #151615;
+  font-family: var(--font-login-sans), "Instrument Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: geometricPrecision;
+}
+@supports (height: 100dvh) {
+  .nuvo-login {
+    --u: min(calc(100vw / 855), calc(100dvh / 611));
+    --vh: 100dvh;
+  }
+}
+
+.nuvo-login *,
+.nuvo-login *::before,
+.nuvo-login *::after {
+  box-sizing: border-box;
+}
+.nuvo-login p,
+.nuvo-login h1,
+.nuvo-login h2 {
+  margin: 0;
+}
+.nuvo-login a {
+  color: inherit;
+  text-decoration: none;
+}
+.nuvo-login button {
+  font: inherit;
+  color: inherit;
+  background: none;
+  border: 0;
+}
+.nuvo-login :focus-visible {
+  outline: calc(2 * var(--u)) solid #d9543d;
+  outline-offset: calc(2 * var(--u));
+}
+
+.nuvo-login .page {
+  position: relative;
+  width: 100%;
+  height: var(--vh);
+  background: #fff;
+  overflow: hidden;
+}
+
+/* ---------- Left: photographic panel ---------- */
+.nuvo-login .visual {
+  position: absolute;
+  left: calc(2.33 * var(--u));
+  top: calc(5.2 * var(--u));
+  bottom: calc(5 * var(--u));
+  width: var(--visual-w);
+  border-radius: calc(11 * var(--u));
+  overflow: hidden;
+  isolation: isolate;
+  background: #5f7a52;
+}
+.nuvo-login .photo {
+  position: absolute;
+  inset: 0;
+  background: url("/auth/lighthouse.jpg") 50% 50% / cover no-repeat;
+}
+.nuvo-login .photo .bgvid {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 50%;
+  opacity: 0;
+  transition: opacity 0.8s ease;
+}
+.nuvo-login .photo .bgvid.is-on {
+  opacity: 1;
+}
+
+.nuvo-login .cluster {
+  position: absolute;
+  left: calc(50% - calc(159.4 * var(--u)));
+  top: calc(calc(50.2 * var(--u)) + (100% - calc(600.8 * var(--u))) * 0.3);
+  width: calc(318.5 * var(--u));
+  height: calc(386.5 * var(--u));
+}
+.nuvo-login .card {
+  position: absolute;
+  overflow: hidden;
+}
+
+/* ledger card */
+.nuvo-login .balance {
+  left: calc(22.6 * var(--u));
+  top: 0;
+  width: calc(190.6 * var(--u));
+  height: calc(183.3 * var(--u));
+  background: var(--lime);
+  border-radius: calc(12 * var(--u));
+  z-index: 1;
+}
+.nuvo-login .balance .label {
+  position: absolute;
+  left: calc(16.2 * var(--u));
+  top: calc(19.4 * var(--u));
+  font-size: calc(8.2 * var(--u));
+  line-height: 1;
+  font-weight: 500;
+  letter-spacing: 0em;
+  color: #3a1f17;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+.nuvo-login .balance .amount {
+  position: absolute;
+  left: calc(15.6 * var(--u));
+  top: calc(40.7 * var(--u));
+  font-size: calc(29 * var(--u));
+  line-height: 1;
+  font-weight: 550;
+  letter-spacing: -0.025em;
+  color: #1f110c;
+  white-space: nowrap;
+  font-variant-numeric: proportional-nums;
+}
+.nuvo-login .balance .delta {
+  position: absolute;
+  left: calc(16.4 * var(--u));
+  top: calc(78.6 * var(--u));
+  width: calc(118 * var(--u));
+  height: calc(25 * var(--u));
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #fff;
+  border-radius: calc(5 * var(--u));
+  font-size: calc(10 * var(--u));
+  font-weight: 500;
+  letter-spacing: 0;
+  color: #242722;
+  white-space: nowrap;
+}
+.nuvo-login .balance .more {
+  position: absolute;
+  left: calc(15.9 * var(--u));
+  top: calc(157.6 * var(--u));
+  font-size: calc(7.6 * var(--u));
+  line-height: 1;
+  font-weight: 500;
+  letter-spacing: 0.01em;
+  color: #4a2419;
+  text-transform: uppercase;
+  white-space: nowrap;
+  padding-bottom: calc(2.4 * var(--u));
+  padding-right: calc(5 * var(--u));
+  border-bottom: calc(1 * var(--u)) solid rgba(56, 66, 36, 0.55);
+}
+.nuvo-login .balance .dot {
+  position: absolute;
+  left: calc(174.4 * var(--u));
+  top: calc(10.6 * var(--u));
+  width: calc(6 * var(--u));
+  height: calc(6 * var(--u));
+  border-radius: 50%;
+  background: #000;
+}
+
+/* glass order-states card */
+.nuvo-login .glass {
+  left: calc(127.5 * var(--u));
+  top: calc(148.6 * var(--u));
+  width: calc(191 * var(--u));
+  height: calc(238 * var(--u));
+  border-radius: calc(12 * var(--u));
+  z-index: 2;
+  background: rgba(230, 236, 218, 0.56);
+  -webkit-backdrop-filter: blur(calc(14 * var(--u))) saturate(0.8);
+  backdrop-filter: blur(calc(14 * var(--u))) saturate(0.8);
+  box-shadow: inset 0 0 0 calc(1 * var(--u)) rgba(255, 255, 255, 0.18);
+}
+.nuvo-login .tx {
+  position: absolute;
+  left: calc(8 * var(--u));
+  right: calc(9.5 * var(--u));
+}
+.nuvo-login .tx .name {
+  position: absolute;
+  left: 0;
+  top: calc(1 * var(--u));
+  width: calc(120 * var(--u));
+  font-size: calc(20 * var(--u));
+  line-height: calc(22 * var(--u));
+  font-weight: 525;
+  letter-spacing: -0.01em;
+  color: #1b2013;
+}
+.nuvo-login .tx .when {
+  position: absolute;
+  left: calc(0.4 * var(--u));
+  font-size: calc(6 * var(--u));
+  line-height: 1;
+  font-weight: 500;
+  letter-spacing: 0.04em;
+  color: #3c4336;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+.nuvo-login .tx .amt {
+  position: absolute;
+  right: 0;
+  height: calc(25 * var(--u));
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #eef1e7;
+  border-radius: calc(5 * var(--u));
+  font-size: calc(10.5 * var(--u));
+  font-weight: 500;
+  letter-spacing: 0;
+  color: #22261d;
+  white-space: nowrap;
+}
+.nuvo-login .tx1 {
+  top: calc(13.2 * var(--u));
+}
+.nuvo-login .tx1 .amt {
+  top: calc(0.8 * var(--u));
+  width: calc(36 * var(--u));
+}
+.nuvo-login .tx1 .when {
+  top: calc(50.2 * var(--u));
+}
+.nuvo-login .tx2 {
+  top: calc(89.2 * var(--u));
+}
+.nuvo-login .tx2 .amt {
+  top: calc(0.8 * var(--u));
+  width: calc(36 * var(--u));
+}
+.nuvo-login .tx2 .when {
+  top: calc(27.2 * var(--u));
+}
+.nuvo-login .tx3 {
+  top: calc(141.2 * var(--u));
+}
+.nuvo-login .tx3 .amt {
+  top: calc(1.8 * var(--u));
+  width: calc(36 * var(--u));
+}
+.nuvo-login .tx2 .name {
+  letter-spacing: -0.022em;
+}
+.nuvo-login .tx3 .name {
+  letter-spacing: 0.0325em;
+  top: calc(4.5 * var(--u));
+}
+.nuvo-login .tx3 .when {
+  top: calc(28.2 * var(--u));
+}
+.nuvo-login .rule {
+  position: absolute;
+  left: calc(9.5 * var(--u));
+  right: calc(9.5 * var(--u));
+  height: calc(1 * var(--u));
+  background: rgba(255, 255, 255, 0.16);
+}
+.nuvo-login .rule.r1 {
+  top: calc(78.6 * var(--u));
+}
+.nuvo-login .rule.r2 {
+  top: calc(130.6 * var(--u));
+}
+.nuvo-login .notice {
+  position: absolute;
+  left: calc(10.5 * var(--u));
+  top: calc(187 * var(--u));
+  width: calc(171 * var(--u));
+  height: calc(41 * var(--u));
+  background: #eff2e9;
+  border-radius: calc(6 * var(--u));
+}
+.nuvo-login .notice p {
+  position: absolute;
+  left: calc(7.4 * var(--u));
+  top: calc(8.6 * var(--u));
+  font-size: calc(10.2 * var(--u));
+  line-height: 1;
+  font-weight: 450;
+  letter-spacing: -0.027em;
+  color: #262a20;
+  white-space: nowrap;
+}
+.nuvo-login .notice a {
+  position: absolute;
+  left: calc(7.1 * var(--u));
+  top: calc(24.4 * var(--u));
+  font-size: calc(6.6 * var(--u));
+  line-height: 1;
+  font-weight: 500;
+  letter-spacing: -0.037em;
+  color: #3b3e34;
+  text-transform: uppercase;
+  white-space: nowrap;
+  padding-bottom: calc(2.4 * var(--u));
+  border-bottom: calc(1 * var(--u)) solid rgba(59, 62, 52, 0.6);
+}
+
+/* workspace card */
+.nuvo-login .vcard {
+  left: 0;
+  top: calc(215 * var(--u));
+  width: calc(132 * var(--u));
+  height: calc(112 * var(--u));
+  background: var(--card-dark);
+  border-radius: calc(11 * var(--u));
+  z-index: 3;
+  color: #f1f3ed;
+}
+.nuvo-login .vcard .meta {
+  position: absolute;
+  left: calc(10.6 * var(--u));
+  right: calc(9 * var(--u));
+  top: calc(11.7 * var(--u));
+  display: flex;
+  justify-content: space-between;
+  font-size: calc(8.2 * var(--u));
+  line-height: 1;
+  font-weight: 400;
+  letter-spacing: -0.02em;
+  white-space: nowrap;
+}
+.nuvo-login .vcard .mark {
+  position: absolute;
+  left: calc(8 * var(--u));
+  top: calc(62 * var(--u));
+  font-size: calc(40 * var(--u));
+  line-height: 1;
+  font-weight: 525;
+  letter-spacing: -0.045em;
+  color: #ebf4d5;
+}
+
+/* greeting */
+.nuvo-login .hey {
+  position: absolute;
+  left: calc(34.9 * var(--u));
+  bottom: calc(31 * var(--u));
+  color: #fff;
+  font-weight: 600;
+  font-size: calc(51 * var(--u));
+  line-height: calc(49.5 * var(--u));
+  letter-spacing: -0.05em;
+}
+.nuvo-login .hey em {
+  display: block;
+  font-family: var(--font-login-serif), "Instrument Serif", Georgia, serif;
+  font-style: italic;
+  font-weight: 400;
+  font-size: calc(61 * var(--u));
+  letter-spacing: -0.054em;
+  margin-left: calc(2 * var(--u));
+  margin-top: calc(-2.4 * var(--u));
+}
+
+/* ---------- Right: content panel ---------- */
+.nuvo-login .side {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  right: 0;
+  left: calc(calc(2.33 * var(--u)) + var(--visual-w));
+}
+.nuvo-login .topbar {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 0;
+  height: calc(72 * var(--u));
+  z-index: 10;
+}
+.nuvo-login .icon-btn {
+  position: absolute;
+  top: calc(21 * var(--u));
+  width: calc(29 * var(--u));
+  height: calc(29 * var(--u));
+  border-radius: calc(7 * var(--u));
+  display: grid;
+  place-items: center;
+  transition: transform 0.2s ease;
+}
+.nuvo-login .icon-btn:hover {
+  transform: translateY(calc(-1 * var(--u)));
+}
+.nuvo-login .menu {
+  left: calc(18.6 * var(--u));
+  background: var(--chip);
+}
+.nuvo-login .menu svg {
+  width: calc(11 * var(--u));
+  height: calc(10 * var(--u));
+  display: block;
+}
+.nuvo-login .account {
+  right: calc(19 * var(--u));
+  background: #242424;
+  box-shadow: 0 calc(1 * var(--u)) calc(2 * var(--u)) rgba(0, 0, 0, 0.12);
+}
+.nuvo-login .account svg {
+  width: calc(10 * var(--u));
+  height: calc(12 * var(--u));
+  display: block;
+}
+.nuvo-login .logo {
+  position: absolute;
+  top: calc(21.6 * var(--u));
+  left: 50%;
+  transform: translateX(-50%);
+  font-size: calc(29.5 * var(--u));
+  line-height: 1;
+  font-weight: 550;
+  letter-spacing: -0.04em;
+  color: #232921;
+}
+
+.nuvo-login .hero {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 0;
+  bottom: 0;
+  padding: calc(84 * var(--u)) calc(16 * var(--u)) calc(72 * var(--u));
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+.nuvo-login .hero h1 {
+  font-weight: 525;
+  font-size: calc(50 * var(--u));
+  line-height: calc(49 * var(--u));
+  color: #151615;
+}
+.nuvo-login .hero h1 .l1 {
+  display: block;
+  letter-spacing: -0.0437em;
+}
+.nuvo-login .hero h1 .l2 {
+  display: block;
+  letter-spacing: -0.03em;
+}
+.nuvo-login .hero h1 em {
+  display: block;
+  margin-top: calc(-1 * var(--u));
+  font-family: var(--font-login-serif), "Instrument Serif", Georgia, serif;
+  font-style: italic;
+  font-weight: 400;
+  font-size: calc(57 * var(--u));
+  line-height: calc(49 * var(--u));
+  letter-spacing: -0.05em;
+  color: #161715;
+}
+.nuvo-login .hero > p {
+  margin-top: calc(14 * var(--u));
+  max-width: calc(252 * var(--u));
+  font-size: calc(12.5 * var(--u));
+  line-height: calc(16 * var(--u));
+  font-weight: 450;
+  letter-spacing: -0.01em;
+  color: var(--ink-soft);
+}
+
+/* login form */
+.nuvo-login .login-form {
+  margin-top: calc(22 * var(--u));
+  margin-bottom: calc(12 * var(--u));
+  width: calc(228 * var(--u));
+  max-width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: calc(10 * var(--u));
+  text-align: left;
+}
+.nuvo-login .form-field {
+  display: flex;
+  flex-direction: column;
+  gap: calc(4 * var(--u));
+}
+.nuvo-login .form-field label {
+  font-size: max(calc(10.5 * var(--u)), 11px);
+  line-height: 1;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--ink-soft);
+}
+.nuvo-login .form-input {
+  width: 100%;
+  height: max(calc(36 * var(--u)), 42px);
+  border-radius: calc(7 * var(--u));
+  border: 1px solid rgba(21, 22, 21, 0.16);
+  background: #fff;
+  padding: 0 calc(11 * var(--u));
+  font-family: inherit;
+  font-size: max(calc(13 * var(--u)), 14px);
+  color: #151615;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+.nuvo-login .form-input::placeholder {
+  color: #a3a59e;
+}
+.nuvo-login .form-input:focus {
+  outline: none;
+  border-color: #151615;
+  box-shadow: 0 0 0 3px rgba(254, 138, 112, 0.28);
+}
+.nuvo-login .form-input[aria-invalid="true"] {
+  border-color: #c0553b;
+}
+.nuvo-login .form-error {
+  font-size: max(calc(10.5 * var(--u)), 12px);
+  line-height: 1.3;
+  color: #b3412a;
+}
+
+.nuvo-login .cta {
+  width: calc(228 * var(--u));
+  max-width: 100%;
+  margin-top: calc(4 * var(--u));
+  height: max(calc(45 * var(--u)), 46px);
+  border-radius: calc(9 * var(--u));
+  background: var(--cta);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 calc(9 * var(--u)) 0 calc(15.5 * var(--u));
+  font-family: inherit;
+  font-size: max(calc(12.5 * var(--u)), 14px);
+  font-weight: 500;
+  letter-spacing: -0.023em;
+  color: #172f02;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: filter 0.2s ease, transform 0.2s ease;
+}
+.nuvo-login .cta:hover:not(:disabled) {
+  filter: brightness(1.04) saturate(1.05);
+}
+.nuvo-login .cta:hover:not(:disabled) .arrow svg {
+  transform: translateX(calc(2 * var(--u)));
+}
+.nuvo-login .cta:disabled {
+  opacity: 0.7;
+  cursor: default;
+}
+.nuvo-login .cta .arrow {
+  width: calc(28 * var(--u));
+  height: calc(29 * var(--u));
+  border-radius: calc(5 * var(--u));
+  background: #242424;
+  display: grid;
+  place-items: center;
+  flex: none;
+}
+.nuvo-login .cta .arrow svg {
+  width: calc(9 * var(--u));
+  height: calc(8 * var(--u));
+  display: block;
+  transition: transform 0.2s ease;
+}
+
+.nuvo-login .switch-line,
+.nuvo-login .demo-line {
+  font-size: max(calc(11.5 * var(--u)), 12.5px);
+  line-height: 1.4;
+  color: var(--ink-soft);
+}
+.nuvo-login .switch-line a {
+  font-weight: 500;
+  color: #151615;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+.nuvo-login .demo-line {
+  margin-top: calc(5 * var(--u));
+  max-width: none;
+  font-size: max(calc(10.5 * var(--u)), 11.5px);
+  color: var(--muted);
+  white-space: nowrap;
+}
+
+.nuvo-login .perks {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: calc(29.6 * var(--u));
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: calc(11 * var(--u));
+  font-size: calc(12.4 * var(--u));
+  line-height: 1;
+  font-weight: 400;
+  letter-spacing: 0.007em;
+  color: var(--muted);
+  white-space: nowrap;
+}
+.nuvo-login .perks i {
+  font-style: normal;
+}
+
+/* ---------- Entrance ---------- */
+@media (prefers-reduced-motion: no-preference) {
+  .nuvo-login .topbar {
+    animation: nuvo-rise 0.5s cubic-bezier(0.2, 0.8, 0.2, 1) 80ms both;
+  }
+  .nuvo-login .hero h1 > * {
+    animation: nuvo-line 0.76s cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+  .nuvo-login .hero h1 .l1 {
+    animation-delay: 180ms;
+  }
+  .nuvo-login .hero h1 .l2 {
+    animation-delay: 290ms;
+  }
+  .nuvo-login .hero h1 em {
+    animation-delay: 400ms;
+  }
+  .nuvo-login .hero > p {
+    animation: nuvo-rise 0.56s cubic-bezier(0.2, 0.8, 0.2, 1) 560ms both;
+  }
+  .nuvo-login .login-form {
+    animation: nuvo-rise 0.6s cubic-bezier(0.22, 1, 0.36, 1) 680ms both;
+  }
+  .nuvo-login .switch-line {
+    animation: nuvo-fade 0.5s ease 820ms both;
+  }
+  .nuvo-login .demo-line {
+    animation: nuvo-fade 0.5s ease 880ms both;
+  }
+  .nuvo-login .balance {
+    animation: nuvo-rise 0.76s cubic-bezier(0.22, 1, 0.36, 1) 620ms both;
+  }
+  .nuvo-login .glass {
+    animation: nuvo-rise 0.79s cubic-bezier(0.22, 1, 0.36, 1) 790ms both;
+  }
+  .nuvo-login .vcard {
+    animation: nuvo-rise 0.8s cubic-bezier(0.22, 1, 0.36, 1) 960ms both;
+  }
+  .nuvo-login .hey {
+    animation: nuvo-hey 0.72s cubic-bezier(0.22, 1, 0.36, 1) 1180ms both;
+  }
+  .nuvo-login .perks {
+    animation: nuvo-fade 0.45s ease 1050ms both;
+  }
+}
+@keyframes nuvo-rise {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@keyframes nuvo-line {
+  from {
+    opacity: 0;
+    transform: translateY(0.18em);
+    clip-path: inset(100% 0 0 0);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+    clip-path: inset(0 0 0 0);
+  }
+}
+@keyframes nuvo-hey {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+    clip-path: inset(100% 0 0 0);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+    clip-path: inset(0 0 0 0);
+  }
+}
+@keyframes nuvo-fade {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+/* ---------- Register: same split layout, allowed to grow for four fields ---------- */
+@media (min-width: 900px) and (min-height: 600px) {
+  .nuvo-login.register .page {
+    display: flex;
+    height: auto;
+    min-height: var(--vh);
+    overflow: visible;
+  }
+  .nuvo-login.register .visual {
+    position: relative;
+    left: auto;
+    top: auto;
+    bottom: auto;
+    flex: none;
+    align-self: stretch;
+    height: auto;
+    margin: calc(5.2 * var(--u)) 0 calc(5 * var(--u)) calc(2.33 * var(--u));
+  }
+  .nuvo-login.register .side {
+    position: relative;
+    left: auto;
+    right: auto;
+    top: auto;
+    bottom: auto;
+    flex: 1;
+    min-width: 0;
+    min-height: var(--vh);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+  .nuvo-login.register .hero {
+    position: relative;
+    inset: auto;
+    flex: 1;
+    width: 100%;
+    padding: calc(76 * var(--u)) calc(16 * var(--u)) calc(56 * var(--u));
+    justify-content: center;
+  }
+  .nuvo-login.register .hero h1 {
+    font-size: calc(44 * var(--u));
+    line-height: calc(43 * var(--u));
+  }
+  .nuvo-login.register .hero h1 em {
+    font-size: calc(51 * var(--u));
+    line-height: calc(44 * var(--u));
+  }
+  .nuvo-login.register .login-form {
+    gap: calc(7 * var(--u));
+    margin-top: calc(16 * var(--u));
+    margin-bottom: calc(8 * var(--u));
+  }
+  .nuvo-login.register .perks {
+    bottom: calc(22 * var(--u));
+  }
+}
+
+/* ---------- Stacked layout (tablet, short windows, mobile) ---------- */
+@media (max-width: 899.98px), (max-height: 599.98px) {
+  .nuvo-login {
+    --u: clamp(0.85px, calc(100vw / 720), 1.15px);
+  }
+  .nuvo-login .page {
+    height: auto;
+    min-height: 100dvh;
+    display: flex;
+    flex-direction: column;
+    overflow: visible;
+  }
+  .nuvo-login .side {
+    position: relative;
+    inset: auto;
+    order: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 0 20px;
+  }
+  .nuvo-login .topbar {
+    position: relative;
+    align-self: stretch;
+    height: 64px;
+    margin: 0 -20px;
+  }
+  .nuvo-login .menu {
+    left: 20px;
+    top: 18px;
+  }
+  .nuvo-login .account {
+    right: 20px;
+    top: 18px;
+  }
+  .nuvo-login .logo {
+    top: 18px;
+  }
+  .nuvo-login .hero {
+    position: relative;
+    inset: auto;
+    width: 100%;
+    max-width: 460px;
+    padding: 40px 0 28px;
+    justify-content: flex-start;
+  }
+  .nuvo-login .hero > p {
+    max-width: 330px;
+  }
+  .nuvo-login .login-form {
+    width: 100%;
+    max-width: 340px;
+  }
+  .nuvo-login .cta {
+    width: 100%;
+  }
+  .nuvo-login .perks {
+    position: static;
+    padding: 6px 0 26px;
+  }
+
+  .nuvo-login .visual {
+    --u: min(1.05px, calc((100vw - 60px) / 318.5));
+    position: relative;
+    left: auto;
+    top: auto;
+    bottom: auto;
+    width: auto;
+    order: 2;
+    margin: 0 10px 10px;
+    padding: 34px 0 26px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+  .nuvo-login .cluster {
+    position: relative;
+    left: auto;
+    top: auto;
+    flex: none;
+  }
+  .nuvo-login .hey {
+    position: relative;
+    left: auto;
+    bottom: auto;
+    align-self: flex-start;
+    margin: 42px 0 0 30px;
+  }
+}
+
+@media (max-width: 599.98px) {
+  .nuvo-login .hero {
+    padding-top: 26px;
+  }
+  .nuvo-login .hero h1 {
+    font-size: clamp(2rem, 9.2vw, 3rem);
+    line-height: 1.02;
+  }
+  .nuvo-login .hero h1 em {
+    font-size: clamp(2.3rem, 10.4vw, 3.5rem);
+    line-height: 0.95;
+  }
+  .nuvo-login .hero > p {
+    font-size: 14px;
+    line-height: 1.4;
+  }
+  .nuvo-login .perks {
+    font-size: 11.5px;
+    gap: 8px;
+    white-space: normal;
+    text-align: center;
+    padding-bottom: 22px;
+  }
+  .nuvo-login .visual {
+    margin: 0 8px 8px;
+    border-radius: 14px;
+  }
+  .nuvo-login .hey {
+    margin-top: 36px;
+  }
+}
+
+@media (hover: none) {
+  .nuvo-login .icon-btn:hover {
+    transform: none;
+  }
+  .nuvo-login .cta:hover:not(:disabled) {
+    filter: none;
+  }
+  .nuvo-login .cta:hover:not(:disabled) .arrow svg {
+    transform: none;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .nuvo-login * {
+    transition: none !important;
+  }
+  .nuvo-login .photo .bgvid {
+    display: none;
+  }
+}

@@ -13,7 +13,7 @@ export function AuthLayout({
   footer?: React.ReactNode;
 }) {
   return (
-    <div className="flex min-h-dvh flex-col bg-muted/30">
+    <div className="auth-legacy flex min-h-dvh flex-col bg-muted/30">
       <header className="flex h-16 items-center px-5 sm:px-8">
         <Link href="/" className="flex items-center gap-2" aria-label="NEXUS Commerce home">
           <span className="grid size-7 place-items-center rounded-md bg-foreground text-background">
